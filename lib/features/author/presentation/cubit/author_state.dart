@@ -1,0 +1,17 @@
+import 'package:library_management_system/features/author/domain/entity/author.dart';
+
+abstract class AuthorState {}
+
+class AuthorInitial extends AuthorState {}
+
+class AuthorLoading extends AuthorState {}
+
+class AuthorLoaded extends AuthorState {
+  final List<Author> authors;
+  AuthorLoaded({required this.authors});
+}
+
+class AuthorError extends AuthorState {
+  final String message;
+  AuthorError({required this.message});
+}
