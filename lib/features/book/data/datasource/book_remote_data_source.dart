@@ -19,7 +19,7 @@ class BookRemoteDataSource {
     return (response as List).map((book) => BookModel.fromJson(book)).toList();
   }
 
-  Future<void> addBook(String title, int authorId, int publishYear) async {
+  Future<void> addBook(String title, String authorId, int publishYear) async {
     await supabaseClient.from('books').insert({
       'title': title,
       'author_id': authorId,

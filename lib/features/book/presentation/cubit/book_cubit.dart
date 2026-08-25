@@ -23,11 +23,16 @@ class BookCubit extends Cubit<BookState> {
     }
   }
 
-  Future<void> addBook(String bookTitle, int authorId, int publishYear) async {
+  Future<void> addBook(
+    String bookTitle,
+    String authorId,
+    int publishYear,
+  ) async {
     emit(BookLoading());
     try {
       await _addBookUseCase(bookTitle, authorId, publishYear);
       await getBooks();
+      emit(BookSuccess());
     } catch (e) {
       emit(BookError(message: e.toString()));
     }

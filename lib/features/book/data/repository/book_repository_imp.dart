@@ -9,7 +9,7 @@ class BookRepositoryImpl implements BookRepository {
   BookRepositoryImpl({required this.bookRemoteDataSource});
 
   @override
-  Future<void> addBook(String bookTitle, int authorId, int publishYear) =>
+  Future<void> addBook(String bookTitle, String authorId, int publishYear) =>
       bookRemoteDataSource.addBook(bookTitle, authorId, publishYear);
 
   @override

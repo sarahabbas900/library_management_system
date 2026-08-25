@@ -11,6 +11,8 @@ class BookLoaded extends BookState {
   BookLoaded({required this.books});
 }
 
+class BookSuccess extends BookState {}
+
 class BookError extends BookState {
   final String message;
   BookError({required this.message});

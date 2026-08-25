@@ -65,8 +65,32 @@ class BooksPage extends StatelessWidget {
 
                   child: ListTile(
                     title: Text(book.title),
-                    subtitle: Text(
-                      "${book.publishYear} - ${book.authorName ?? 'Unknown Author'}",
+                    subtitle: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "${book.publishYear} - ${book.authorName ?? 'Unknown Author'}",
+                        ),
+                        Container(
+                          margin: const EdgeInsets.only(top: 4),
+                          decoration: BoxDecoration(
+                            color: Colors.green.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                          child: Text(
+                            "Available",
+                            style: TextStyle(color: Colors.green),
+                          ),
+                        ),
+                      ],
+                    ),
+                    trailing: const Icon(
+                      Icons.arrow_forward_ios,
+                      size: 16,
+                      color: Colors.grey,
+                    ),
+                    leading: CircleAvatar(
+                      child: Text(book.title[0].toUpperCase()),
                     ),
                   ),
                 );
